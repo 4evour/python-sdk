@@ -75,17 +75,17 @@ jobs:
         # v1.14.14 + 4evour backport accepting both 40- and 64-hex head SHAs when publishing.
         uses: 4evour/open-code-review@9e1e4fc90b26613d91fd0b238d48d9494c92cb03
         with:
-          ocr_version: '1.14.14'
+          ocr_version: "1.14.14"
           llm_url: https://opencode.ai/inference/go/v1/chat/completions
           llm_auth_token: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
           llm_model: deepseek-v4.1-flash
-          llm_use_anthropic: 'false'
+          llm_use_anthropic: "false"
           # OpenCode Go rejects requests without this routing header. Keep it stable per PR
           # so the action's checkpoint fingerprint does not change on every run.
           llm_extra_headers: "x-opencode-session=ocr-${{ github.repository_id }}-${{ github.event.pull_request.number || github.event.issue.number }}"
           language: Chinese
           base_ref: ${{ steps.pr-context.outputs.base_ref }}
           head_sha: ${{ steps.pr-context.outputs.head_sha }}
-          incremental: 'true'
-          incremental_overlap_mode: 'inclusive_iou'
-          incremental_overlap_threshold: '0.5'
+          incremental: "true"
+          incremental_overlap_mode: "inclusive_iou"
+          incremental_overlap_threshold: "0.5"
